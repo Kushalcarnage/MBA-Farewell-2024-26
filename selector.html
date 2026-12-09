@@ -1625,6 +1625,49 @@ SHUBHAVI A | 25052004
     return (d.length < 2 ? '0' + d : d) + (m.length < 2 ? '0' + m : m) + y;
   }
 
+  /* ===================================================================
+     PAGE FILE FIXES
+     -----------------------------------------------------------------
+     GitHub Pages is CASE-SENSITIVE: "VINU.html" and "Vinu.html" are
+     different files there (Windows treats them as the same, which is why
+     everything worked on your laptop). These names in the roster above
+     don't match their page file exactly, so they're pointed to the right
+     file here. Left side = name exactly as in the roster, right side =
+     the real .html file name.
+  =================================================================== */
+  var PAGE_FILE = {
+    'CHANDAN M R': 'Chandan_M_R.html',
+    'CHETHAN P': 'Chethan_P.html',
+    'DEEKSHITH N L': 'Deekshith_N_L.html',
+    'GNANASHEKAR R': 'Gnanashekar_R.html',
+    'HARISHA N N': 'Harisha_N_N.html',
+    'JAYASHREE V': 'Jayashree_V.html',
+    'JEEVITHA V': 'Jeevitha_V.html',
+    'Likhitha R': 'Likitha_R.html',
+    'Lokesha B B': 'Lokesh_B.html',
+    'M Nissar Ahmad': 'Nissar_Ahmad.html',
+    'Madan Rohith A M': 'Madan_Rohit_A_M.html',
+    'MUKAPPA UNKI': 'Mukappa_Unki.html',
+    'NIKHIL S K': 'Nikhil_S_K.html',
+    'PAVAN M': 'Pavan_M.html',
+    'Preethesh k Gowda': 'Preethesh_K_Gowda.html',
+    'Radhamma k': 'Radhamma_K.html',
+    'Raghavendra Chandrashekhar': 'Raghavendra_C.html',
+    'RAJESH L V': 'Rajesh_L_V.html',
+    'RAMYA S': 'Ramya_S.html',
+    'Rohit Mugale': 'Rohit.html',
+    'SANJANA BYADAGI C': 'Sanjana_Byadagi_C.html',
+    'SHASHIKALA Y': 'Shashikala_Y.html',
+    'SHUBHAVI A': 'Shubhavi_A.html',
+    'SRINIDHA S': 'Srinidha_S.html',
+    'VARSHA T': 'Varsha_T.html',
+    'VENKATESHA B N': 'Venkatesha_B_N.html',
+    'VENU MADHAV M V': 'Venu_Madhav_M_V.html',
+    'VINU': 'Vinu.html',
+    'VIVEK U': 'Vivek_U.html',
+    'YAMINI JYOTHI': 'Yamini_Jyothi.html'
+  };
+
   var roster = ROSTER_TEXT
     .split('\n')
     .map(function(s){ return s.trim(); })
@@ -1636,7 +1679,7 @@ SHUBHAVI A | 25052004
         name: disp,
         id: disp.toLowerCase().replace(/\s+/g, ''),
         dob: parts.length > 1 ? rosterDob(parts.slice(1).join('|'), disp) : '',
-        file: disp.replace(/\s+/g, '_') + '.html'
+        file: PAGE_FILE[disp] || (disp.replace(/\s+/g, '_') + '.html')
       };
     })
     .filter(function(s){ return s.name.length > 0; });

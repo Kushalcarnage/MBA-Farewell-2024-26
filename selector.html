@@ -2398,6 +2398,63 @@ SHUBHAVI A | 25052004
   /* ---------- the card ---------- */
   var failCount = 0;
 
+  /* ===================================================================
+     📊 SUPABASE LOG — who picked which name
+     -----------------------------------------------------------------
+     Uses the same Supabase project as the quiz pages. Saves one row to
+     the "name_selections" table each time:
+       picked          someone taps a name in the list
+       wrong_password  a wrong date of birth is typed (the typed date
+                       itself is NOT saved)
+       opened          the right password is entered and the page opens
+     "visitor" is a random id kept on each phone/browser, so you can see
+     when one phone picked several names.
+     See it in Supabase → Table Editor → name_selections.
+     If there's no internet, logging just fails quietly — login still works.
+  =================================================================== */
+  var SB_URL = 'https://lhfefncsabvrjilzydpu.supabase.co';
+  var SB_KEY = 'sb_publishable_gjCAu9HfUOypkk4nKVr8kw_LOHtaZyQ';
+
+  var VISITOR_ID = (function(){
+    try {
+      var v = localStorage.getItem('farewell_visitor');
+      if (!v){
+        v = 'v-' + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem('farewell_visitor', v);
+      }
+      return v;
+    } catch(e){ return 'no-storage'; }
+  })();
+
+  var DEVICE = (function(){
+    var ua = navigator.userAgent || '';
+    if (/iPhone/i.test(ua)) return 'iPhone';
+    if (/iPad/i.test(ua)) return 'iPad';
+    if (/Android/i.test(ua)) return /Mobile/i.test(ua) ? 'Android phone' : 'Android tablet';
+    if (/Windows/i.test(ua)) return 'Windows PC';
+    if (/Macintosh/i.test(ua)) return 'Mac';
+    if (/Linux/i.test(ua)) return 'Linux';
+    return 'Other';
+  })();
+
+  function logSelection(event, rec, attempt){
+    try {
+      fetch(SB_URL + '/rest/v1/name_selections', {
+        method: 'POST',
+        keepalive: true,
+        headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        body: JSON.stringify({
+          name: rec ? rec.name : selectedStudentName,
+          event: event,
+          page_file: rec ? rec.file : null,
+          attempt: attempt || null,
+          device: DEVICE,
+          visitor: VISITOR_ID
+        })
+      }).catch(function(){});
+    } catch(e){}
+  }
+
   function setAccessHint(text, kind){
     acHint.textContent = text || '';
     acHint.className = 'ac-hint' + (kind ? ' is-' + kind : '');
@@ -2427,6 +2484,7 @@ SHUBHAVI A | 25052004
     acPassword.type = 'password';
     updateEyeIcon();
     var rec = rosterByName[name];
+    logSelection('picked', rec);
     if (rec && !rec.dob) setAccessHint('No password set yet for you \u2014 just tap Continue.', 'ok');
     else setAccessHint('');
 
@@ -2463,11 +2521,13 @@ SHUBHAVI A | 25052004
       }
       if (r.candidates.indexOf(rec.dob) === -1){
         failCount++;
+        logSelection('wrong_password', rec, failCount);
         accessError('That date doesn\u2019t match. Check it\u2019s day, month, then year.' + (failCount >= 3 ? ' ' + HELP_TEXT : ''));
         return;
       }
     }
 
+    logSelection('opened', rec, failCount + 1);
     failCount = 0;
     accessCard.classList.remove('active', 'shake');
     contentWrapper.classList.remove('dimmed');

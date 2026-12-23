@@ -1317,7 +1317,7 @@
   <p class="hint-text" id="hintText">
     <svg class="icon key-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2M17 6l3 3M14 9l2 2"/></svg>
     <span>Password = your <b>date of birth</b> as DDMMYYYY</span>
-    <span>e.g. <span class="eg">born 19-05-2004 → 19052004</span></span>
+    <span>e.g. <span class="eg">born 29-02-2002 → 29022002</span></span>
   </p>
 </main>
 
@@ -1329,15 +1329,15 @@
   <div class="ac-desc">Your password is your <b style="color:var(--ink)">date of birth</b> &mdash; day, month, then year, as 8 digits.</div>
 
   <div class="dob-eg">
-    <p class="dob-eg-label">Example &middot; born 19 May 2004</p>
+    <p class="dob-eg-label">Example &middot; born 29 Feb 2002</p>
     <div class="dob-eg-row" aria-hidden="true">
-      <span class="dob-seg"><b>19</b><small>Day</small></span>
-      <span class="dob-seg"><b>05</b><small>Month</small></span>
-      <span class="dob-seg"><b>2004</b><small>Year</small></span>
+      <span class="dob-seg"><b>29</b><small>Day</small></span>
+      <span class="dob-seg"><b>02</b><small>Month</small></span>
+      <span class="dob-seg"><b>2002</b><small>Year</small></span>
       <svg class="dob-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="dob-result"><b>19052004</b><small>Password</small></span>
+      <span class="dob-result"><b>29022002</b><small>Password</small></span>
     </div>
-    <p class="sr-only">Example: if you were born on 19 May 2004, type 19052004.</p>
+    <p class="sr-only">Example: if you were born on 29 Feb 2002, type 29022002.</p>
     <p class="dob-eg-note">Single-digit day or month? Add a 0 in front &mdash; 5th May is <b>05</b>&thinsp;<b>05</b>.</p>
   </div>
 
@@ -2515,7 +2515,7 @@ SHUBHAVI A | 25052004
     if (rec.dob){
       var r = readDob(acPassword.value);
       if (r.state !== 'ok'){
-        accessError(r.state === 'empty' ? 'Type your date of birth first \u2014 like 19052004.'
+        accessError(r.state === 'empty' ? 'Type your date of birth first \u2014 like 29022002.'
                   : r.state === 'partial' ? partialHelp(r.count) : r.msg);
         return;
       }
@@ -3140,7 +3140,7 @@ SHUBHAVI A | 25052004
     {
       target: 'hintText',
       title: 'Your password is your birthday',
-      body: 'Type your date of birth as 8 digits — day, month, then year, no spaces. Born 19-05-2004? Your password is 19052004.',
+      body: 'Type your date of birth as 8 digits — day, month, then year, no spaces. Born 29-02-2002? Your password is 29022002.',
       open: false,
       pos: 'top'
     },
